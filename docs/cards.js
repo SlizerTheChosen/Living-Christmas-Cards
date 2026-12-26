@@ -96,7 +96,7 @@ const santa={id:'santa',pupil:1.45,hold:.55,tex:{boots:'boots'},gaze:.62,turn:.0
 
 // ------------------------------------------------------------------ Krampus
 const krampus={id:'krampus',windy:1,name:'Krampus',H:1840,tex:{bell:'bell'},vignette:.95,
- depth:(u,v)=>{const x=Math.abs(u-.5)/.5,y=v>.665?(v-.665)/.335:(.665-v)/.665*.62;const m=Math.max(x*1.02,y,0);return -3.4*(1-Math.pow(clamp((m-.18)/.82),.8))},
+ depth:(u,v)=>{const x=Math.abs(u-.5)/.5,y=v>.665?(v-.665)/.335:(.665-v)/.665*.62;const m=Math.max(x*1.02,y,v<.16?1-v/.16*.5292:0);return -3.4*(1-Math.pow(clamp((m-.18)/.82),.8))},
  fig:{ctr:[515,450],hwp:[395,600,105,.55],pivot:[0,-10,-70],iris:[6.9,[.93,.60,.10],[.62,.30,.03]],sclera:[.60,.50,.43],jaw:30,
   eyes:[{c:[476.4,291.2,14.6,.08],h:[6.6,4.6],i:[475.5,290.2]},{c:[560.2,293.8,14.6,-.02],h:[6,4.6],i:[559.5,292.5]}],
   mouth:[-1,-.75,-.4,0,.4,.75,1].map(s=>[516.5+47.5*s,383.8-13.5*Math.pow(Math.abs(s),2.4)]),cheek:[466,372,566,370],brow:[476,268,5,1],breathAt:[515,388]},

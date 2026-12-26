@@ -36,6 +36,8 @@ The You card uses your camera or a photo. The picture stays in your browser and 
 
 ## How one card is made
 
+The whole deck uses 50 Voyager images and 24 Voyager 3D models. That is 24 character pictures, one 3D model from each of them, 24 painted worlds, and 2 paintings of the room. Scrooge has two pictures and two models, because he changes. The You card has a world and no character, because that is you.
+
 1. **A picture.** Voyager makes the character on a plain grey background, and a separate painting of the world behind them.
 2. **A 3D shape.** Voyager runs the character through TRELLIS.2 Turbo and gives back a 3D model.
 3. **The two are joined.** `studio/matte.py` cuts the character out, and `studio/prep_card.py` lines the model up with the picture, so the finished card keeps every hair and stitch of the picture and gets its depth from the model.
