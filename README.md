@@ -2,7 +2,7 @@
 
 ![The deck, pegged up in the room](cover.jpg)
 
-Watch the [57-second trailer](trailer/Living%20Christmas%20Cards%20trailer.mp4).
+**[Open the cards](https://slizerthechosen.github.io/Living-Christmas-Cards/)** or watch the [57-second trailer](trailer/Living%20Christmas%20Cards%20trailer.mp4).
 
 Twenty-four Christmas cards, and every one of them is awake. Wipe the frost off Jack Frost, steal a biscuit from Mrs. Claus, boop Blitzen on the nose, strike the last match, turn Krampus over. One of the cards is you.
 
@@ -44,7 +44,7 @@ The whole deck uses 50 Voyager images and 24 Voyager 3D models. That is 24 chara
 4. **A border.** `studio/frames.py` draws the gold foil border, its motifs, the numeral and the lettering. No two cards share a border.
 5. **Code wakes it up.** `docs/engine.js` turns the head, moves the eyes, closes the lids and lets the character lean out over the border. Each card has its own few dozen lines for what it does and how it sounds.
 
-Every sound on the cards is made in code as it plays. There are no sound files.
+Every sound the cards make is made in code as it plays. The only sound file is the music box on the wall, written by `trailer/carol.py`.
 
 ## What is where
 

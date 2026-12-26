@@ -1,0 +1,8 @@
+import p from 'puppeteer-core';
+const b=await p.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'],protocolTimeout:300000});const w=t=>new Promise(r=>setTimeout(r,t));
+for(const [n,W,H,touch] of [['m',390,844,1],['d',1440,900,0]]){const g=await b.newPage();g.on('pageerror',e=>console.log('ERR',e.message));g.on('console',m=>/music|rror/.test(m.text())&&console.log(m.text().slice(0,200)));await g.setViewport({width:W,height:H,deviceScaleFactor:1,hasTouch:!!touch,isMobile:!!touch});await g.goto('http://localhost:8123/docs/index.html');await w(4000);const m=async l=>console.log(n,l,JSON.stringify(await g.evaluate(()=>({...__music(),open:document.body.classList.contains('open'),mus:mus.textContent,snd:snd.textContent}))));
+await m('before any tap');await g.screenshot({path:`mu_${n}.png`});
+const tap=async s=>{const e=await g.$(s);const r=await e.boundingBox();touch?await g.touchscreen.tap(r.x+r.width/2,r.y+r.height/2):await g.mouse.click(r.x+r.width/2,r.y+r.height/2)};
+await tap('header h1');await w(4500);await m('tapped the wall');await g.evaluate(()=>document.querySelectorAll('#cards button')[5].click());await w(9000);await m('card open');await g.screenshot({path:`mu_${n}2.png`});
+await tap('#snd');await w(2500);await m('sound button off');await tap('#snd');await w(3000);await m('sound button on');await tap('#home');await w(7000);await m('back on wall');await tap('#mus');await w(2000);await m('wall button off');await tap('#mus');await w(3000);await m('wall button on');await g.close()}
+await b.close();

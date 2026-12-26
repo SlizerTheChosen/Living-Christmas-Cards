@@ -68,4 +68,4 @@ $('cam').onclick=async()=>{const c=E.current();if(stream){stopCam();c.take(null)
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const c=E.current();try{const i=await createImageBitmap(f,{imageOrientation:'from-image'});stopCam();c.take(i,false);$('tip').textContent='';pm('There you are.')}catch(_){pm('That file would not open. Try another photo.')}};
 window.__deck={E,cards,go,open,close};
 if(test){B.classList.add('open');E.size()}else{E.run_.on=false;E.run()}
-</script></body></html>
+</script><script type="module" src="./music.js"></script></body></html>
