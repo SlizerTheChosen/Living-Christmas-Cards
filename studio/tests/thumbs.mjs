@@ -1,0 +1,6 @@
+import p from 'puppeteer-core';import fs from 'fs';
+const b=await p.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'],protocolTimeout:600000});const g=await b.newPage();g.on('pageerror',e=>console.log('ERR',e.message));
+await g.setViewport({width:600,height:900,deviceScaleFactor:1});await g.evaluateOnNewDocument(()=>{window.__test=true;window.__dpr=1.5});await g.goto('http://localhost:8123/docs/');await g.waitForFunction('window.__deck');
+const T={matchgirl:4,ginger:2,elf:12,blitzen:2,gryla:2,yulelad:2,holle:1.5,present:3},only=process.argv.slice(2);fs.mkdirSync('th',{recursive:true});
+const ids=await g.evaluate('__deck.cards.map(c=>c.id)');for(const [i,id] of ids.entries()){if(only.length&&!only.includes(id))continue;const u=await g.evaluate(async(i,t)=>{const {E,go}=__deck;await go(i);const c=E.current();E.setWake(1);c.setStage(0);if(c.D.id==='matchgirl')c.D.strike(c);for(let k=0;k<t*60;k++){E.look.set(0,0);E.setSeen();E.step(1/60)}c.group.rotation.set(0,0,0);c.group.position.set(0,0,0);for(const f of c.flakes)f.visible=false;E.render();return document.getElementById('c').toDataURL('image/png')},i,T[id]||1.5);fs.writeFileSync(`th/${id}.png`,Buffer.from(u.split(',')[1],'base64'))}
+await b.close();

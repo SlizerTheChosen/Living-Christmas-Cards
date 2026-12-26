@@ -1,0 +1,8 @@
+// walks every card through every side at phone size, tapping and wiping, and reports any error
+import p from 'puppeteer-core';
+const b=await p.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'],protocolTimeout:600000});const g=await b.newPage();let e=0;
+g.on('pageerror',x=>{e++;console.log('ERR',x.message,x.stack?.split('\n').slice(1,3).join('|'))});g.on('console',m=>{if(m.type()==='error'&&!/404/.test(m.text())){e++;console.log(m.text().slice(0,400))}});g.on('response',r=>{if(r.status()>=400)console.log(r.status(),r.url())});
+await g.setViewport({width:240,height:420,deviceScaleFactor:1});await g.evaluateOnNewDocument(()=>{window.__test=true;window.__dpr=1;window.__aud=true});await g.goto('http://localhost:8123/docs/');await g.waitForFunction('window.__deck');
+const n=await g.evaluate('__deck.cards.length'),from=+(process.argv[2]||0),to=+(process.argv[3]||n);
+for(let i=from;i<to;i++){const r=await g.evaluate(async i=>{const {E,go,cards}=__deck;await go(i);const c=E.current(),D=c.D;E.setWake(1);E.S.start();const o=[];try{for(let s=0;s<D.stages.length;s++){c.setStage(s);for(let f=0;f<14*60;f++){E.step(1/60);if(f%53===0){const w=[.1+Math.random()*.8,.1+Math.random()*.8];D.poke?.(c,w,9);if(D.touch&&D.touch(c,'down',w)){D.touch(c,'move',[w[0]+.1,w[1]+.05]);D.touch(c,'up')}}if(f%90===0){E.render();const P=c.FU.pos.value;if(!isFinite(P.x+P.y+P.z+c.FU.ht.value.y))o.push('NaN@'+s)}}}E.flip(1);for(let f=0;f<200;f++)E.step(1/60);o.push('stage after flip '+c.stage)}catch(x){o.push('THROW '+x.message+x.stack.split('\n')[1])}return D.id+' '+o.join(' ')},i);console.log(r)}
+console.log('errors',e);await b.close();

@@ -1,0 +1,7 @@
+import p from 'puppeteer-core';
+const b=await p.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'],protocolTimeout:600000});const w=ms=>new Promise(r=>setTimeout(r,ms));
+for(const [n,W,H,t] of [['d',1440,900,0],['m',390,844,1]]){const g=await b.newPage();g.on('pageerror',x=>console.log(n,'ERR',x.message));g.on('console',m=>{if(m.type()==='error'&&!/404/.test(m.text()))console.log(m.text().slice(0,300))});await g.setViewport({width:W,height:H,deviceScaleFactor:1,hasTouch:!!t,isMobile:!!t});await g.evaluateOnNewDocument(()=>{try{localStorage.setItem('met','["jack","krampus","santa","elf","past"]')}catch(e){}});await g.goto('http://localhost:8123/docs/');await w(2500);await g.screenshot({path:`p_${n}1.png`});
+ const el=(await g.$$('.card'))[n==='d'?21:3];await el.click();await w(9000);console.log(await g.evaluate(()=>[document.body.className,__deck.E.current()?.D.id,document.getElementById('tip').textContent,document.getElementById('fly').style.display]));await g.screenshot({path:`p_${n}2.png`});
+ if(n==='m'){console.log('sw',await g.evaluate('document.documentElement.scrollWidth'));}
+ await g.evaluate(()=>document.getElementById('home').click());await w(700);console.log(await g.evaluate(()=>document.body.className+' '+document.getElementById('say').textContent));await g.close()}
+await b.close();

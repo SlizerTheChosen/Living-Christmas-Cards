@@ -1,0 +1,7 @@
+// taps every part of every side of every card, five times in a row in the same place, and reports any error
+import p from 'puppeteer-core';
+const b=await p.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'],protocolTimeout:600000});const g=await b.newPage();
+await g.setViewport({width:200,height:300,deviceScaleFactor:1});await g.evaluateOnNewDocument(()=>{window.__test=true;window.__dpr=1;window.__aud=true});await g.goto('http://localhost:8123/docs/');await g.waitForFunction('window.__deck');
+const n=await g.evaluate('__deck.cards.length');let bad=0;
+for(let i=+(process.argv[2]||0);i<+(process.argv[3]||n);i++){const r=await g.evaluate(async i=>{const {E,go,cards}=__deck;await go(i);const c=E.current(),D=c.D;E.setWake(1);E.S.start();const o=new Set();let k=0;for(let s=0;s<D.stages.length;s++){c.setStage(s);for(let f=0;f<240;f++)E.step(1/60);for(let y=0;y<7;y++)for(let x=0;x<5;x++)for(let r=0;r<5;r++){k++;try{const w=[.1+x*.2,.06+y*.147];D.poke?.(c,w,9);if(D.touch&&D.touch(c,'down',w)){D.touch(c,'move',[w[0]+.05,w[1]]);D.touch(c,'up')}for(let f=0;f<46;f++)E.step(1/30);if(c.stage!==s)c.setStage(s);const P=c.FU.pos.value;if(!isFinite(P.x+P.y+P.z))o.add('NaN side '+s)}catch(e){o.add('side '+s+': '+e.message+' '+(e.stack.split('\n')[1]||''))}}}return [cards[i].id,k,...o]},i);if(r.length>2)bad++;console.log(r.join(' | '))}
+console.log('cards with errors',bad);await b.close();

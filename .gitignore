@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+*.onnx
+studio/app/
+studio/dist/
+studio/cards/*/a.npy
+studio/cards/*/F.png
+trailer/sf/
+trailer/seg/
+trailer/*.npy
+.env*
+.DS_Store

@@ -1,0 +1,6 @@
+// every side that is NOT a lean-out, at three tilts
+import p from 'puppeteer-core';import fs from 'fs';
+const [,,list]=process.argv;const b=await p.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'],protocolTimeout:900000});const g=await b.newPage();g.on('pageerror',e=>console.log('ERR',e.message));g.on('console',m=>{if(/ERROR/.test(m.text()))console.log(m.text().slice(0,700))});
+await g.setViewport({width:400,height:620,deviceScaleFactor:1});await g.evaluateOnNewDocument(()=>{window.__test=true;window.__dpr=1});await g.goto('http://localhost:8123/docs/');await g.waitForFunction('window.__deck');
+for(const i of list.split(',')){const r=await g.evaluate(async i=>{const {E,go}=__deck;await go(i);const c=E.current(),o=[];E.setWake(1);c.D.stages.forEach((S,s)=>{if(S.pop||!S.on)return;c.setStage(s);for(const [ry,rx] of[[.5,.1],[-.5,-.1],[0,-.4]]){E.rot.ty=E.rot.y=ry;E.rot.hx=E.rot.x=rx;E.rot.vx=E.rot.vy=0;for(let f=0;f<(ry>0?170:40);f++){E.look.set(0,0);E.setSeen();E.step(1/60)}E.render();o.push([s,document.getElementById('c').toDataURL('image/jpeg',.92)])}});return o},+i);r.forEach(([s,u],k)=>fs.writeFileSync(`t3/sd_${String(i).padStart(2,'0')}_${s}_${k%3}.jpg`,Buffer.from(u.split(',')[1],'base64')))}
+await b.close();
